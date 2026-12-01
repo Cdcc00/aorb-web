@@ -1,42 +1,5 @@
-// Maps the Figma tokens onto Bootstrap's own Sass variables,
-// so classes like .btn-primary, .card and .table already look like the design.
-@import "tokens";
-
-$primary: $color-accent;
-$secondary: $color-text-muted;
-$light: $color-surface;
-$dark: $color-text;
-
-$body-bg: $color-bg;
-$body-color: $color-text;
-$secondary-color: $color-text-muted;
-$border-color: $color-border;
-
-$font-family-sans-serif: $font-family;
-$font-size-base: 0.9375rem; // 15px, the Body style
-$line-height-base: 1.4667; // 22px / 15px
-$headings-font-weight: 600;
-$h1-font-size: 2rem; // Display
-$h2-font-size: 1.5rem; // Heading
-$h3-font-size: 1.0625rem; // Title
-$small-font-size: 0.8rem; // Caption
-
-$border-radius: $radius-sm;
-$border-radius-lg: $radius-md;
-$border-radius-xl: $radius-lg;
-$border-radius-pill: $radius-full;
-
-// Bootstrap's spacing utilities (p-3, mb-4, gap-2...) use these steps.
-$spacer: 1rem;
-$spacers: (
-  0: 0,
-  1: $space-4,
-  2: $space-8,
-  3: $space-12,
-  4: $space-16,
-  5: $space-24,
-  6: $space-32,
-  7: $space-48,
-);
-
+// Bootstrap theme. Order matters in Sass:
+//   1. import your design tokens
+//   2. set Bootstrap's variables (e.g. $primary) to those tokens
+//   3. import Bootstrap last, so it builds with your values
 @import "bootstrap/scss/bootstrap";
