@@ -1,1 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+// Global styles: Bootstrap with the AorB theme, plus Bootstrap Icons.
+// Component-specific styles belong in each component's own .scss file.
+@import "styles/bootstrap-theme";
+@import "bootstrap-icons/font/bootstrap-icons.css";
