@@ -1,0 +1,107 @@
+:root{
+    //COLOR
+    //background
+    --color-bg-default: #{$gray-0};
+    --color-bg-subtle: #{$gray-100};
+    --color-bg-muted: #{$gray-200};
+    --color-bg-overlay: #{$black-alpha-40};
+    --color-bg-inverse: #{$gray-900};
+
+    //text
+    --color-text-primary: #{$gray-900};
+    --color-text-secondary: #{$gray-500};
+    --color-text-inverse: #{$gray-0};
+    --color-text-placeholder: #{$gray-400};
+    --color-text-accent: #{$blue-700};
+
+    //border
+    --color-border-default: #{$gray-300};
+    --color-border-strong: #{$gray-400};
+    --color-border-accent: #{$blue-600};
+
+    //icon
+    --color-icon-default: #{$gray-900};
+    --color-icon-muted: #{$gray-500};
+    --color-icon-subtle: #{$gray-400};
+    --color-icon-inverse: #{$gray-0};
+
+    //action
+    --color-action-primary: #{$gray-900};
+    --color-action-primary-hover: #{$gray-700};
+    --color-action-secondary: #{$gray-0};
+    --color-action-disabled: #{$gray-200};
+
+    //accent
+    --color-accent-default: #{$blue-600};
+    --color-accent-strong: #{$blue-700};
+    --color-accent-subtle: #{$blue-50};
+
+    //success
+    --color-success-default: #{$green-600};
+    --color-success-subtle: #{$green-50};
+    --color-success-text: #{$green-700};
+
+    //warning
+    --color-warning-default: #{$amber-600};
+    --color-warning-subtle: #{$amber-50};
+    --color-warning-text: #{$amber-700};
+
+    //danger
+    --color-danger-default: #{$red-600};
+    --color-danger-subtle: #{$red-50};
+    --color-danger-text: #{$red-700};
+
+    //info
+    --color-info-default: #{$blue-600};
+    --color-info-subtle: #{$blue-50};
+    --color-info-text: #{$blue-700};
+
+    //data
+    --color-data-primary: #{$blue-600};
+    --color-data-secondary: #{$gray-400};
+    --color-data-track: #{$gray-200};
+}
+
+
+//TEXT STYLES
+.text-display {
+    font-size: $font-size-32;
+    line-height: $font-line-height-40;
+    font-weight: $font-weight-bold;
+}
+
+.text-heading {
+    font-size: $font-size-24;
+    line-height: $font-line-height-32;
+    font-weight: $font-weight-semibold;
+}
+
+.text-title {
+    font-size: $font-size-17;
+    line-height: $font-line-height-24;
+    font-weight: $font-weight-semibold;
+}
+
+.text-stat {
+    font-size: $font-size-20;
+    line-height: $font-line-height-24;
+    font-weight: $font-weight-bold;
+}
+
+.text-body {
+    font-size: $font-size-15;
+    line-height: $font-line-height-22;
+    font-weight: $font-weight-regular;
+}
+
+.text-label {
+    font-size: $font-size-14;
+    line-height: $font-line-height-20;
+    font-weight: $font-weight-medium;
+}
+
+.text-caption {
+    font-size: $font-size-12;
+    line-height: $font-line-height-16;
+    font-weight: $font-weight-regular;
+}

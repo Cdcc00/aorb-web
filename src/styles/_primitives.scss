@@ -100,3 +100,30 @@ $font-weight-regular: 400;
 $font-weight-medium: 500;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
+
+
+
+
+//EXPOSED TO COMPONENTS
+:root {
+  //space
+  --space-0: #{$space-0};
+  --space-4: #{$space-4};
+  --space-8: #{$space-8};
+  --space-12: #{$space-12};
+  --space-16: #{$space-16};
+  --space-24: #{$space-24};
+  --space-32: #{$space-32};
+  --space-48: #{$space-48};
+  --space-64: #{$space-64};
+  --space-80: #{$space-80};
+
+  //radius
+  --radius-6: #{$radius-6};
+  --radius-12: #{$radius-12};
+  --radius-16: #{$radius-16};
+  --radius-full: #{$radius-full};
+
+  //font
+  --font-family-base: #{$font-family-base};
+}
