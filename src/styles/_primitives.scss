@@ -1,0 +1,102 @@
+@use "sass:math";
+
+@function to-rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+//COLORS
+//
+//gray
+$gray-0: #ffffff;
+$gray-50: #fafafa;
+$gray-100: #f5f5f5;
+$gray-200: #e6e6e6;
+$gray-300: #d4d4d4;
+$gray-400: #a3a3a3;
+$gray-500: #6b6b6b;
+$gray-600: #525252;
+$gray-700: #3d3d3d;
+$gray-800: #262626;
+$gray-900: #1a1a1a;
+$gray-1000: #000000;
+
+//green
+$green-50: #f0fdf4;
+$green-100: #dcfce7;
+$green-600: #16a34a;
+$green-700: #15803d;
+
+//amber
+$amber-50: #fffbeb;
+$amber-100: #fef3c7;
+$amber-600: #d97706;
+$amber-700: #b45309;
+
+//red
+$red-50: #fef2f2;
+$red-100: #fee2e2;
+$red-600: #dc2626;
+$red-700: #b91c1c;
+
+//blue
+$blue-50: #f3f6fc;
+$blue-100: #e4ebf8;
+$blue-200: #c9d7f1;
+$blue-300: #a3bbe6;
+$blue-400: #7598d6;
+$blue-500: #4f78c4;
+$blue-600: #3a61ad;
+$blue-700: #2f4f8e;
+$blue-800: #283f6f;
+$blue-900: #213152;
+
+//alpha
+$black-alpha-40: rgba(0, 0, 0, 0.4);
+
+//SPACING
+//
+//space
+$space-0: 0;
+$space-4: to-rem(4);
+$space-8: to-rem(8);
+$space-12: to-rem(12);
+$space-16: to-rem(16);
+$space-24: to-rem(24);
+$space-32: to-rem(32);
+$space-48: to-rem(48);
+$space-64: to-rem(64);
+$space-80: to-rem(80);
+
+//radius
+$radius-6: to-rem(6);
+$radius-12: to-rem(12);
+$radius-16: to-rem(16);
+$radius-full: 999px;
+
+//FONT
+//
+//family
+$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+//size
+$font-size-12: to-rem(12);
+$font-size-14: to-rem(14);
+$font-size-15: to-rem(15);
+$font-size-17: to-rem(17);
+$font-size-20: to-rem(20);
+$font-size-24: to-rem(24);
+$font-size-32: to-rem(32);
+
+//line height
+$font-line-height-16: to-rem(16);
+$font-line-height-20: to-rem(20);
+$font-line-height-22: to-rem(22);
+$font-line-height-24: to-rem(24);
+$font-line-height-32: to-rem(32);
+$font-line-height-40: to-rem(40);
+
+//weight
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;

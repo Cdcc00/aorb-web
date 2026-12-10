@@ -1,6 +1,2 @@
-// Bootstrap theme. Order matters in Sass:
-//   1. import your design tokens
-//   2. set Bootstrap's variables (e.g. $primary) to those tokens
-//   3. import Bootstrap last, so it builds with your values
-@import "bootstrap/scss/bootstrap";
 @import "tokens";
+@import "bootstrap/scss/bootstrap";
