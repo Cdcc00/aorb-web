@@ -1,2 +1,105 @@
+@use "sass:math";
 @import "tokens";
+
+//PART 1: BOOTSTRAP SASS VARIABLES
+
+//theme colors
+$primary: $gray-900;
+$secondary: $gray-500;
+$success: $green-600;
+$warning: $amber-600;
+$danger: $red-600;
+$info: $blue-600;
+
+//danger (= --color-danger-*)
+$danger-bg-subtle: $red-50;
+$danger-text-emphasis: $red-700;
+$danger-border-subtle: $red-100;
+
+//body (= --color-bg-default, --color-text-*, --color-border-default)
+$body-bg: $gray-0;
+$body-color: $gray-900;
+$body-secondary-color: $gray-500;
+$border-color: $gray-300;
+$link-color: $blue-700;
+
+//selected and focus (= --color-accent-*)
+$component-active-bg: $blue-600;
+$focus-ring-color: rgba($blue-600, 0.25);
+$input-focus-border-color: $blue-600;
+
+//typography (= .text-body)
+$font-size-base: $font-size-15;
+$line-height-base: math.div($font-line-height-22, $font-size-15);
+$headings-font-weight: $font-weight-semibold;
+
+//radius
+$border-radius-sm: $radius-6;
+$border-radius: $radius-6;
+$border-radius-lg: $radius-12;
+$border-radius-xl: $radius-16;
+$border-radius-pill: $radius-full;
+$card-border-radius: $radius-16;
+$modal-content-border-radius: $radius-16;
+
+//buttons (Figma Button: Label text, M = 12/24 padding, S = 8/16)
+$btn-font-size: $font-size-14;
+$btn-line-height: math.div($font-line-height-20, $font-size-14);
+$btn-font-weight: $font-weight-medium;
+$btn-padding-y: $space-12;
+$btn-padding-x: $space-24;
+$btn-font-size-sm: $font-size-14;
+$btn-padding-y-sm: $space-8;
+$btn-padding-x-sm: $space-16;
+$btn-disabled-opacity: 1;
+
+//inputs (Figma Text Input: 14px text, 12/16 padding)
+$input-font-size: $font-size-14;
+$input-line-height: math.div($font-line-height-20, $font-size-14);
+$input-padding-y: $space-12;
+$input-padding-x: $space-16;
+$input-placeholder-color: $gray-400;
+
+//grid (Figma Grid: 16 margins on mobile, 1280 content at 1440)
+$container-padding-x: $space-16;
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1312px
+);
+
 @import "bootstrap/scss/bootstrap";
+
+//PART 2: BOOTSTRAP CSS VARIABLES → OUR COMPONENT TOKENS
+
+.btn-primary {
+  --bs-btn-color: var(--button-primary-text);
+  --bs-btn-bg: var(--button-primary-bg);
+  --bs-btn-border-color: var(--button-primary-bg);
+  --bs-btn-hover-color: var(--button-primary-text);
+  --bs-btn-hover-bg: var(--color-action-primary-hover);
+  --bs-btn-hover-border-color: var(--color-action-primary-hover);
+  --bs-btn-active-color: var(--button-primary-text);
+  --bs-btn-active-bg: var(--color-action-primary-hover);
+  --bs-btn-active-border-color: var(--color-action-primary-hover);
+  --bs-btn-disabled-color: var(--button-disabled-text);
+  --bs-btn-disabled-bg: var(--button-disabled-bg);
+  --bs-btn-disabled-border-color: var(--button-disabled-bg);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--button-secondary-text);
+  --bs-btn-bg: var(--button-secondary-bg);
+  --bs-btn-border-color: var(--button-secondary-border);
+  --bs-btn-hover-color: var(--button-secondary-text);
+  --bs-btn-hover-bg: var(--color-bg-subtle);
+  --bs-btn-hover-border-color: var(--button-secondary-border);
+  --bs-btn-active-color: var(--button-secondary-text);
+  --bs-btn-active-bg: var(--color-bg-muted);
+  --bs-btn-active-border-color: var(--button-secondary-border);
+  --bs-btn-disabled-color: var(--button-disabled-text);
+  --bs-btn-disabled-bg: var(--button-disabled-bg);
+  --bs-btn-disabled-border-color: var(--button-disabled-bg);
+}
