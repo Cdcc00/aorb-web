@@ -9,6 +9,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 
 export class SplitBar {
-  side = input<'a' | 'b'>('a');
+  side = input<'A' | 'B'>('A');
   percent = input(50);
 }

@@ -1,0 +1,19 @@
+<div class="tile" [class.picked]="picked()" [class.is-text]="!imageUrl()">
+  <span class="label text-label">{{ label() }}</span>
+  @if (picked()) {
+    <span class="your-pick text-caption"
+      ><i class="bi bi-check-lg" aria-hidden="true"></i> Your pick</span
+    >
+  }
+  @if (percent() !== null) {
+    <span class="percent text-stat">{{ percent() }}%</span>
+  }
+  @if (imageUrl()) {
+    <img class="option-img" [src]="imageUrl()" [alt]="'Option ' + label()" />
+  } @else {
+    <p class="option-text text-title">{{ text() }}</p>
+  }
+</div>
+@if (caption()) {
+  <p class="caption text-caption">{{ caption() }}</p>
+}
