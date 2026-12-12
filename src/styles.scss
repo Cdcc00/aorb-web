@@ -2,3 +2,10 @@
 // Component-specific styles belong in each component's own .scss file.
 @import "styles/bootstrap-theme";
 @import "bootstrap-icons/font/bootstrap-icons.css";
+
+// Draw text the same way everywhere (like Figma), so it doesn't switch
+// between thicker and thinner while something on the page animates.
+body {
+  -webkit-font-smoothing: antialiased; // Chrome, Safari
+  -moz-osx-font-smoothing: grayscale; // Firefox
+}

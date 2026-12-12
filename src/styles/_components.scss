@@ -41,6 +41,11 @@
     --vote-selected-badge-text: var(--color-text-inverse);
     --vote-selected-text: var(--color-text-accent);
 
+    //hover
+    --vote-hover-overlay: var(--color-bg-overlay-hover);
+    --vote-hover-badge-bg: var(--color-bg-inverse);
+    --vote-hover-badge-text: var(--color-text-inverse);
+
     //bar
     --vote-bar-selected: var(--color-data-primary);
     --vote-bar-unselected: var(--color-data-secondary);

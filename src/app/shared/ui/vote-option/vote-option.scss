@@ -27,6 +27,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+
+  transition:
+    background 150ms ease,
+    color 0s 75ms;
 }
 
 .your-pick {
@@ -97,6 +101,10 @@
   overflow: hidden;
 }
 
+.tile:not(.picked) {
+  cursor: pointer;
+}
+
 .tile.picked {
   outline: 3px solid var(--vote-selected-border);
   outline-offset: -3px;
@@ -106,4 +114,29 @@
 .picked .percent {
   background: var(--vote-selected-badge-bg);
   color: var(--vote-selected-badge-text);
+}
+
+.tile::after {
+  content: '';
+  border-radius: inherit;
+  position: absolute;
+  inset: 0;
+  background: var(--vote-hover-overlay);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.tile:not(.picked):hover::after {
+  opacity: 1;
+}
+
+.label,
+.your-pick,
+.percent {
+  z-index: 1;
+}
+
+.tile:not(.picked):hover .label {
+  background: var(--vote-hover-badge-bg);
+  color: var(--vote-hover-badge-text);
 }
