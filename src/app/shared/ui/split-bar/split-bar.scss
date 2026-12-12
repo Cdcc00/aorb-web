@@ -1,0 +1,18 @@
+:host {
+  display: flex;
+  height: var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-data-secondary);
+  // Figma里的 clip content
+  overflow: hidden;
+}
+
+.segment {
+  border-radius: var(--radius-full);
+  background: var(--color-data-primary);
+}
+
+.is-b {
+  //figma左边 frame fill
+  margin-left: auto;
+}
