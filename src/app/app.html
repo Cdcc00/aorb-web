@@ -82,6 +82,56 @@
       [percent]="38"
     />
   </div>
+
+  <!-- A/B Card: 3 states. Fake data for now; later it comes from the API. -->
+  <h2 class="text-heading m-0">A/B Card</h2>
+  <!-- Test toolbar: switch card 2 between not voted, A and B -->
+  <div class="d-flex align-items-center gap-3">
+    <span class="text-label">Card 2 vote</span>
+    <div class="btn-group" role="group" aria-label="Test vote">
+      <button type="button" class="btn btn-outline-secondary btn-sm" [class.active]="testVote() === null" (click)="testVote.set(null)">Not voted</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [class.active]="testVote() === 'A'" (click)="testVote.set('A')">Vote A</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [class.active]="testVote() === 'B'" (click)="testVote.set('B')">Vote B</button>
+    </div>
+  </div>
+  <!-- Flex row, 16px gap (gap-3), each card fills an equal share; align-items-start keeps each card's own (hug) height -->
+  <div class="w-100 d-flex gap-3 align-items-start">
+    <!-- 1. Not voted yet (myVote not passed = null): no results -->
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@maya"
+      createdAt="2026-12-12T18:00:00Z"
+      question="Which jacket should I buy for fall?"
+      [optionA]="{ imageUrl: 'https://picsum.photos/seed/trench/400/500', text: null, caption: 'Tan trench' }"
+      [optionB]="{ imageUrl: 'https://picsum.photos/seed/bomber/400/500', text: null, caption: 'Black bomber' }"
+      [percentA]="62"
+      [totalVotes]="128"
+    />
+    <!-- 2. Toggle test: use the buttons above the row -->
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@maya"
+      createdAt="2026-12-12T18:00:00Z"
+      question="Which jacket should I buy for fall?"
+      [optionA]="{ imageUrl: 'https://picsum.photos/seed/trench/400/500', text: null, caption: 'Tan trench' }"
+      [optionB]="{ imageUrl: 'https://picsum.photos/seed/bomber/400/500', text: null, caption: 'Black bomber' }"
+      [myVote]="testVote()"
+      [percentA]="testVote() === 'B' ? 61 : 62"
+      [totalVotes]="128"
+    />
+    <!-- 3. I voted B; option B is a text card -->
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@leo"
+      createdAt="2026-12-10T09:00:00Z"
+      question="Which logo feels more trustworthy?"
+      [optionA]="{ imageUrl: 'https://picsum.photos/seed/logo/400/500', text: null, caption: 'New logo' }"
+      [optionB]="{ imageUrl: null, text: 'Keep the logo I have now', caption: 'Current' }"
+      myVote="B"
+      [percentA]="39"
+      [totalVotes]="54"
+    />
+  </div>
 </main>
 
 <router-outlet />

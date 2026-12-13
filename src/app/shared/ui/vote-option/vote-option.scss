@@ -27,10 +27,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-
-  transition:
-    background 150ms ease,
-    color 0s 75ms;
 }
 
 .your-pick {
@@ -136,7 +132,12 @@
   z-index: 1;
 }
 
+// Animate only on hover-in. Picking / unpicking switches instantly,
+// so the letter never fades through a low-contrast light blue.
 .tile:not(.picked):hover .label {
   background: var(--vote-hover-badge-bg);
   color: var(--vote-hover-badge-text);
+  transition:
+    background 150ms ease,
+    color 0s 75ms;
 }

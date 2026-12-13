@@ -1,1 +1,3 @@
-<span class="segment" [class.is-b]="side() === 'B'" [style.width.%]="percent()"></span> 
+@for (s of [side()]; track s) {
+  <span class="segment" [class.is-b]="s === 'B'" [style.width.%]="percent()"></span>
+}

@@ -10,9 +10,16 @@
 .segment {
   border-radius: var(--radius-full);
   background: var(--color-data-primary);
+  animation: grow 600ms ease-out;
 }
 
 .is-b {
   //figma左边 frame fill
   margin-left: auto;
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
 }

@@ -1,0 +1,41 @@
+<div class="meta">
+  <img class="avatar" [src]="avatarUrl()" />
+  <span class="byline">
+    <span class="text-label">{{ username() }}</span>
+    <span class="time text-caption">{{ timeAgo() }}</span>
+  </span>
+</div>
+
+<h2 class="question text-title">{{ question() }}</h2>
+
+<div class="options">
+  <app-vote-option
+    label="A"
+    [imageUrl]="optionA().imageUrl"
+    [text]="optionA().text"
+    [caption]="optionA().caption"
+    [percent]="myVote() ? percentA() : null"
+    [picked]="myVote() === 'A'"
+  />
+  <app-vote-option
+    label="B"
+    [imageUrl]="optionB().imageUrl"
+    [text]="optionB().text"
+    [caption]="optionB().caption"
+    [percent]="myVote() ? percentB() : null"
+    [picked]="myVote() === 'B'"
+  />
+</div>
+
+@if (myVote()) {
+  <div class="results">
+    <div class="bar-group">
+      <app-split-bar [side]="myVote()!" [percent]="myPercent()" />
+      <div class="percents text-label">
+        <span [class.is-mine]="myVote() === 'A'">A {{ percentA() }}%</span>
+        <span [class.is-mine]="myVote() === 'B'">{{ percentB() }}% B</span>
+      </div>
+    </div>
+    <p class="votes text-caption">({{ totalVotes() }} votes)</p>
+  </div>
+}
