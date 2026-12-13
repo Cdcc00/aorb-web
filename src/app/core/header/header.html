@@ -1,0 +1,21 @@
+<div class="logo">
+  <span class="site-logo"></span>
+  <p class="text-title">AorB</p>
+</div>
+<div>
+  <nav class="nav">
+    @if (isLoggedIn()) {
+      <a class="nav-link text-label d-none d-md-block" href="#">Feed</a>
+      <a class="nav-link text-label d-none d-md-block" href="#">My Posts</a>
+
+      <a class="btn btn-primary" href="#">Ask</a>
+      <!-- Avatar goes to My Posts (no Profile page in the MVP) -->
+      <a class="btn icon-btn" href="#" aria-label="My Posts">
+        <img class="avatar" [src]="avatarUrl()" />
+      </a>
+    } @else {
+      <a class="btn btn-primary" href="#">Ask</a>
+      <button type="button" class="btn btn-secondary">Log in</button>
+    }
+  </nav>
+</div>

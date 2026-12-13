@@ -4,11 +4,12 @@ import { SplitBar } from './shared/ui/split-bar/split-bar';
 import { VoteOption } from './shared/ui/vote-option/vote-option';
 import { AbCard } from './shared/ui/ab-card/ab-card';
 import { PostRow, PostsTable } from './shared/ui/posts-table/posts-table';
+import { Header } from './core/header/header';
 
 /** Root component: the app shell that every page renders inside. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SplitBar, VoteOption, AbCard, PostsTable],
+  imports: [RouterOutlet, SplitBar, VoteOption, AbCard, PostsTable, Header],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

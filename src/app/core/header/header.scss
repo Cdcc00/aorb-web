@@ -1,0 +1,68 @@
+:host {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  padding: var(--space-12) var(--space-16); 
+}
+
+@media (min-width: 768px) {
+  :host {
+    padding: var(--space-16) var(--space-80); 
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.logo p {
+  line-height: 1;
+  margin: 0;
+}
+
+.site-logo {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-6);
+  background-color: var(--color-bg-inverse);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.nav-link {
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.nav-link:hover {
+  color: var(--color-text-accent);
+}
+
+.nav-link.active {
+  color: var(--color-text-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: inherit;
+  border: 1px solid var(--color-border-default);
+}
+
+.btn {
+  padding: var(--space-8) var(--space-16);
+}
+
+.icon-btn {
+  padding: 0;
+  border-radius: var(--radius-full);
+  --bs-btn-hover-border-color: var(--color-border-strong);
+}

@@ -16,6 +16,7 @@ export interface AbOption {
   styleUrl: './ab-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class AbCard {
   // From the page
   username = input('');

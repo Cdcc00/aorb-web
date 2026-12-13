@@ -73,7 +73,6 @@ $container-max-widths: (
 @import 'bootstrap/scss/bootstrap';
 
 //PART 2: BOOTSTRAP CSS VARIABLES → OUR COMPONENT TOKENS
-
 .btn-primary {
   --bs-btn-color: var(--button-primary-text);
   --bs-btn-bg: var(--button-primary-bg);
