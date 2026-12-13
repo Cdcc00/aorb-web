@@ -1,5 +1,5 @@
-@use "sass:math";
-@import "tokens";
+@use 'sass:math';
+@import 'tokens';
 
 //PART 1: BOOTSTRAP SASS VARIABLES
 
@@ -67,10 +67,10 @@ $container-max-widths: (
   md: 720px,
   lg: 960px,
   xl: 1140px,
-  xxl: 1312px
+  xxl: 1312px,
 );
 
-@import "bootstrap/scss/bootstrap";
+@import 'bootstrap/scss/bootstrap';
 
 //PART 2: BOOTSTRAP CSS VARIABLES → OUR COMPONENT TOKENS
 
@@ -102,4 +102,11 @@ $container-max-widths: (
   --bs-btn-disabled-color: var(--button-disabled-text);
   --bs-btn-disabled-bg: var(--button-disabled-bg);
   --bs-btn-disabled-border-color: var(--button-disabled-bg);
+}
+
+.icon-btn {
+  --bs-btn-padding-x: #{$space-8};
+  --bs-btn-padding-y: #{$space-8};
+  --bs-btn-font-size: 1rem;
+  line-height: 1;
 }

@@ -1,0 +1,82 @@
+<table>
+  <thead class="text-caption">
+    <tr>
+      <th class="options">Options</th>
+      <th class="questions">Question</th>
+      <th class="results d-none d-md-table-cell">Result</th>
+      <th class="votes">
+        <button
+          type="button"
+          class="sort-btn"
+          [class.active]="sortKey() === 'votes'"
+          (click)="sortBy('votes')"
+        >
+          Votes
+          @if (sortKey() !== 'votes') {
+            <i class="bi bi-chevron-expand"></i>
+          } @else if (sortDesc()) {
+            <i class="bi bi-chevron-down"></i>
+          } @else {
+            <i class="bi bi-chevron-up"></i>
+          }
+        </button>
+      </th>
+      <th class="posted">
+        <button
+          type="button"
+          class="sort-btn"
+          [class.active]="sortKey() === 'posted'"
+          (click)="sortBy('posted')"
+        >
+          Posted
+          @if (sortKey() !== 'posted') {
+            <i class="bi bi-chevron-expand"></i>
+          } @else if (sortDesc()) {
+            <i class="bi bi-chevron-down"></i>
+          } @else {
+            <i class="bi bi-chevron-up"></i>
+          }
+        </button>
+      </th>
+      <th class="actions"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (post of sortedPosts(); track post.id) {
+      <tr>
+        <td class="options">
+          <div class="thumbs">
+            <app-option-thumb [option]="post.optionA" letter="A" [selected]="post.percentA >= 50" />
+            <app-option-thumb [option]="post.optionB" letter="B" [selected]="post.percentA < 50" />
+          </div>
+        </td>
+        <td class="questions text-label">
+          <div class="question-text">{{ post.question }}</div>
+        </td>
+        <td class="results text-caption d-none d-md-table-cell">
+          <!-- Same trick as in Split Bar: a new sort = a new item, so every bar is rebuilt and grows again -->
+          @for (sort of [sortKey() + sortDesc()]; track sort) {
+            <app-split-bar
+              [side]="post.percentA >= 50 ? 'A' : 'B'"
+              [percent]="post.percentA >= 50 ? post.percentA : 100 - post.percentA"
+            ></app-split-bar>
+          }
+          <div class="percents">
+            <span>A {{ post.percentA }}%</span>
+            <span>{{ 100 - post.percentA }}% B</span>
+          </div>
+        </td>
+        <td class="votes text-label">{{ post.totalVotes }}</td>
+        <td class="posted text-label">
+          <span class="text-caption">{{ timeAgo(post.createdAt) }}</span>
+        </td>
+        <td class="actions">
+          <button type="button" class="btn btn-secondary icon-btn" aria-label="Delete post">
+            <i class="bi bi-trash"></i>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

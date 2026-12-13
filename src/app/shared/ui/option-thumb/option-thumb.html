@@ -1,0 +1,7 @@
+<div class="thumb" [class.selected]="selected()" [class.is-text]="!option().imageUrl">
+  @if (option().imageUrl) {
+    <img [src]="option().imageUrl" alt="" />
+  } @else {
+    <span class="letter">{{ letter() }}</span>
+  }
+</div>
