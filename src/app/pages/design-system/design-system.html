@@ -1,0 +1,165 @@
+<main class="container py-5 px-4 d-flex flex-column align-items-start gap-4">
+  <h1 class="m-0">AorB</h1>
+  <p class="text-secondary m-0">
+    Can't decide? Ask. <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+  </p>
+  <button type="button" class="btn btn-primary">Ask a question</button>
+  <app-split-bar class="w-100" side="A" [percent]="62" />
+  <app-split-bar class="w-100" side="B" [percent]="38" />
+
+  <h2 class="text-heading m-0">Vote Option</h2>
+
+  <p class="text-label m-0">Content = Image</p>
+  <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <app-vote-option imageUrl="https://picsum.photos/seed/trench/400/500" caption="Tan trench" />
+    <app-vote-option
+      imageUrl="https://picsum.photos/seed/trench/400/500"
+      caption="Tan trench"
+      [percent]="62"
+      [picked]="true"
+    />
+    <app-vote-option
+      label="B"
+      imageUrl="https://picsum.photos/seed/bomber/400/500"
+      caption="Black bomber"
+      [percent]="38"
+    />
+  </div>
+
+  <p class="text-label m-0">Content = Text</p>
+  <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <app-vote-option text="Keep the logo I have now" caption="Current" />
+    <app-vote-option
+      text="Keep the logo I have now"
+      caption="Current"
+      [percent]="62"
+      [picked]="true"
+    />
+    <app-vote-option label="B" text="Pizza" [percent]="38" />
+  </div>
+
+  <p class="text-label m-0">Edge cases</p>
+  <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <app-vote-option label="B" text="Nobody picked me" [percent]="0" />
+    <app-vote-option
+      text="Go hiking this weekend with friends, or stay home, order takeout, and finally finish that series"
+      caption="A caption that is long enough to need an ellipsis"
+    />
+    <app-vote-option
+      imageUrl="https://picsum.photos/seed/trench/400/500"
+      caption="This caption is way too long on purpose. It keeps going and going so it needs at least four lines, which means the third and fourth lines should be cut off with an ellipsis"
+    />
+  </div>
+
+  <p class="text-label m-0">Phone width (158px)</p>
+  <div class="d-flex gap-2">
+    <app-vote-option
+      style="width: 158px"
+      text="Go hiking this weekend or stay home and watch a movie ok"
+      caption="Forty characters exactly, max caption ok"
+      [percent]="62"
+      [picked]="true"
+    />
+    <app-vote-option
+      style="width: 158px"
+      label="B"
+      imageUrl="https://picsum.photos/seed/bomber/400/500"
+      caption="Forty characters exactly, max caption ok"
+      [percent]="38"
+    />
+  </div>
+
+  <h2 class="text-heading m-0">A/B Card</h2>
+  <div class="d-flex align-items-center gap-3">
+    <span class="text-label">Card 2 vote</span>
+    <div class="btn-group" role="group" aria-label="Test vote">
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [class.active]="testVote() === null"
+        (click)="testVote.set(null)"
+      >
+        Not voted
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [class.active]="testVote() === 'A'"
+        (click)="testVote.set('A')"
+      >
+        Vote A
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [class.active]="testVote() === 'B'"
+        (click)="testVote.set('B')"
+      >
+        Vote B
+      </button>
+    </div>
+  </div>
+  <div class="w-100 d-flex gap-3 align-items-start">
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@maya"
+      createdAt="2026-12-12T18:00:00Z"
+      question="Which jacket should I buy for fall?"
+      [optionA]="{
+        imageUrl: 'https://picsum.photos/seed/trench/400/500',
+        text: null,
+        caption: 'Tan trench',
+      }"
+      [optionB]="{
+        imageUrl: 'https://picsum.photos/seed/bomber/400/500',
+        text: null,
+        caption: 'Black bomber',
+      }"
+      [percentA]="62"
+      [totalVotes]="128"
+    />
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@maya"
+      createdAt="2026-12-12T18:00:00Z"
+      question="Which jacket should I buy for fall?"
+      [optionA]="{
+        imageUrl: 'https://picsum.photos/seed/trench/400/500',
+        text: null,
+        caption: 'Tan trench',
+      }"
+      [optionB]="{
+        imageUrl: 'https://picsum.photos/seed/bomber/400/500',
+        text: null,
+        caption: 'Black bomber',
+      }"
+      [myVote]="testVote()"
+      [percentA]="testVote() === 'B' ? 61 : 62"
+      [totalVotes]="128"
+    />
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@leo"
+      createdAt="2026-12-10T09:00:00Z"
+      question="Which logo feels more trustworthy?"
+      [optionA]="{
+        imageUrl: 'https://picsum.photos/seed/logo/400/500',
+        text: null,
+        caption: 'New logo',
+      }"
+      [optionB]="{ imageUrl: null, text: 'Keep the logo I have now', caption: 'Current' }"
+      myVote="B"
+      [percentA]="39"
+      [totalVotes]="54"
+    />
+  </div>
+
+  <h2 class="text-heading m-0">Posts Table</h2>
+  <app-posts-table class="w-100" [posts]="testPosts" />
+
+  <h2 class="text-heading m-0">Option Input</h2>
+  <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+    <app-option-input letter="A" />
+    <app-option-input letter="B" />
+  </div>
+</main>

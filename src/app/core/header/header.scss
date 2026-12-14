@@ -3,12 +3,12 @@
   align-items: center;
   width: 100%;
   justify-content: space-between;
-  padding: var(--space-12) var(--space-16); 
+  padding: var(--space-12) var(--space-16);
 }
 
 @media (min-width: 768px) {
   :host {
-    padding: var(--space-16) var(--space-80); 
+    padding: var(--space-16) var(--space-80);
   }
 }
 
@@ -16,6 +16,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  text-decoration: none;
+  color: var(--color-text-primary);
 }
 
 .logo p {

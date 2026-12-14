@@ -1,0 +1,99 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, map } from 'rxjs';
+import { AbOption } from '../shared/ui/ab-card/ab-card';
+
+export const API_URL = 'https://aorb-api.onrender.com';
+
+export interface FeedPost {
+  id: number;
+  username: string;
+  createdAt: string;
+  question: string;
+  optionA: AbOption;
+  optionB: AbOption;
+  myVote: 'A' | 'B' | null;
+  percentA: number;
+  totalVotes: number;
+}
+
+interface ApiOption {
+  id: number;
+  label: 'A' | 'B';
+  imageUrl: string | null;
+  text: string | null;
+  caption: string | null;
+}
+
+interface ApiPost {
+  id: number;
+  title: string;
+  description: string | null;
+  createdAt: string;
+  author: { id: string; username: string };
+  options: ApiOption[];
+  myVote: 'A' | 'B' | null;
+  isOwner: boolean;
+  results: {
+    totalVotes: number;
+    A: { count: number; percent: number };
+    B: { count: number; percent: number };
+  } | null;
+}
+
+const VOTER_ID_KEY = 'aorb-voter-id';
+
+function getVoterId(): string {
+  let id = localStorage.getItem(VOTER_ID_KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(VOTER_ID_KEY, id);
+  }
+  return id;
+}
+
+function toOption(option: ApiOption | undefined): AbOption {
+  return {
+    imageUrl: option?.imageUrl ?? null,
+    text: option?.text ?? null,
+    caption: option?.caption ?? null,
+  };
+}
+
+function toFeedPost(post: ApiPost): FeedPost {
+  const optionA = post.options.find((option) => option.label === 'A');
+  const optionB = post.options.find((option) => option.label === 'B');
+
+  return {
+    id: post.id,
+    username: `@${post.author.username}`,
+    createdAt: post.createdAt,
+    question: post.title,
+    optionA: toOption(optionA),
+    optionB: toOption(optionB),
+    myVote: post.myVote,
+    percentA: post.results?.A.percent ?? 0,
+    totalVotes: post.results?.totalVotes ?? 0,
+  };
+}
+
+@Injectable({ providedIn: 'root' })
+export class PostsApi {
+  private http = inject(HttpClient);
+
+  private headers() {
+    return new HttpHeaders({ 'X-Voter-Id': getVoterId() });
+  }
+
+  getPosts(): Observable<FeedPost[]> {
+    return this.http
+      .get<ApiPost[]>(`${API_URL}/posts`, { headers: this.headers() })
+      .pipe(map((posts) => posts.map(toFeedPost)));
+  }
+
+  vote(postId: number, choice: 'A' | 'B'): Observable<FeedPost> {
+    return this.http
+      .post<ApiPost>(`${API_URL}/posts/${postId}/vote`, { choice }, { headers: this.headers() })
+      .pipe(map(toFeedPost));
+  }
+}

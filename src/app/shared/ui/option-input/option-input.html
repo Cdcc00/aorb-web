@@ -1,34 +1,12 @@
 <div class="header">
   <p class="text-label">Option {{ letter() }}</p>
 
-  <div
-    class="type-toggle"
-    [class.is-text]="type() === 'text'"
-    role="group"
-    aria-label="Option type"
-  >
-    <span class="thumb" aria-hidden="true"></span>
-
-    <input
-      type="radio"
-      class="btn-check"
-      [name]="'type-' + letter()"
-      [id]="'photo-' + letter()"
-      [checked]="type() === 'photo'"
-      (change)="type.set('photo')"
-    />
-    <label class="btn" [for]="'photo-' + letter()">Photo</label>
-
-    <input
-      type="radio"
-      class="btn-check"
-      [name]="'type-' + letter()"
-      [id]="'text-' + letter()"
-      [checked]="type() === 'text'"
-      (change)="type.set('text')"
-    />
-    <label class="btn" [for]="'text-' + letter()">Text</label>
-  </div>
+  <app-segmented-control
+    label="Option type"
+    [name]="'type-' + letter()"
+    [options]="typeOptions"
+    [(value)]="type"
+  />
 </div>
 
 @if (type() === 'photo') {

@@ -1,15 +1,16 @@
-<div class="logo">
+<a class="logo" href="/">
   <span class="site-logo"></span>
   <p class="text-title">AorB</p>
-</div>
+</a>
+
 <div>
   <nav class="nav">
     @if (isLoggedIn()) {
-      <a class="nav-link text-label d-none d-md-block" href="#">Feed</a>
+      <a class="nav-link text-label d-none d-md-block" href="/">Feed</a>
       <a class="nav-link text-label d-none d-md-block" href="#">My Posts</a>
 
       <a class="btn btn-primary" href="#">Ask</a>
-      <a class="btn icon-btn" href="#" aria-label="My Posts">
+      <a class="btn icon-btn" href="/" aria-label="My Posts">
         <img class="avatar" [src]="avatarUrl()" />
       </a>
     } @else {
