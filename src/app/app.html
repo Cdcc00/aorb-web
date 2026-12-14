@@ -1,7 +1,5 @@
-<!-- Header, logged in: fake user maya -->
 <app-header username="maya" />
 
-<!-- Header, visitor: no username = not logged in -->
 <app-header />
 
 <main class="container py-5 px-4 d-flex flex-column align-items-start gap-4">
@@ -13,24 +11,20 @@
   <app-split-bar class="w-100" side="A" [percent]="62" />
   <app-split-bar class="w-100" side="B" [percent]="38" />
 
-  <!-- Vote Option: all 6 variants, same order as Figma. Each column fills 1/3 of the width. -->
   <h2 class="text-heading m-0">Vote Option</h2>
 
   <p class="text-label m-0">Content = Image</p>
   <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
-    <!-- Default: not voted yet -->
     <app-vote-option
       imageUrl="https://picsum.photos/seed/trench/400/500"
       caption="Tan trench"
     />
-    <!-- Picked: voted, this is your pick -->
     <app-vote-option
       imageUrl="https://picsum.photos/seed/trench/400/500"
       caption="Tan trench"
       [percent]="62"
       [picked]="true"
     />
-    <!-- Other: voted, the side you didn't pick -->
     <app-vote-option
       label="B"
       imageUrl="https://picsum.photos/seed/bomber/400/500"
@@ -41,36 +35,29 @@
 
   <p class="text-label m-0">Content = Text</p>
   <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
-    <!-- Default -->
     <app-vote-option text="Keep the logo I have now" caption="Current" />
-    <!-- Picked -->
     <app-vote-option
       text="Keep the logo I have now"
       caption="Current"
       [percent]="62"
       [picked]="true"
     />
-    <!-- Other -->
     <app-vote-option label="B" text="Pizza" [percent]="38" />
   </div>
 
   <p class="text-label m-0">Edge cases</p>
   <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
-    <!-- 0% must still show the badge -->
     <app-vote-option label="B" text="Nobody picked me" [percent]="0" />
-    <!-- Text longer than 5 lines: should stop at 5 lines with … -->
     <app-vote-option
       text="Go hiking this weekend with friends, or stay home, order takeout, and finally finish that series"
       caption="A caption that is long enough to need an ellipsis"
     />
-    <!-- Caption longer than 2 lines: should stop at 2 lines with … -->
     <app-vote-option
       imageUrl="https://picsum.photos/seed/trench/400/500"
       caption="This caption is way too long on purpose. It keeps going and going so it needs at least four lines, which means the third and fourth lines should be cut off with an ellipsis"
     />
   </div>
 
-  <!-- Narrow, like a phone (158px each): the hardest case -->
   <p class="text-label m-0">Phone width (158px)</p>
   <div class="d-flex gap-2">
     <app-vote-option
@@ -89,9 +76,7 @@
     />
   </div>
 
-  <!-- A/B Card: 3 states. Fake data for now; later it comes from the API. -->
   <h2 class="text-heading m-0">A/B Card</h2>
-  <!-- Test toolbar: switch card 2 between not voted, A and B -->
   <div class="d-flex align-items-center gap-3">
     <span class="text-label">Card 2 vote</span>
     <div class="btn-group" role="group" aria-label="Test vote">
@@ -100,9 +85,7 @@
       <button type="button" class="btn btn-outline-secondary btn-sm" [class.active]="testVote() === 'B'" (click)="testVote.set('B')">Vote B</button>
     </div>
   </div>
-  <!-- Flex row, 16px gap (gap-3), each card fills an equal share; align-items-start keeps each card's own (hug) height -->
   <div class="w-100 d-flex gap-3 align-items-start">
-    <!-- 1. Not voted yet (myVote not passed = null): no results -->
     <app-ab-card
       style="flex: 1; min-width: 0"
       username="@maya"
@@ -113,7 +96,6 @@
       [percentA]="62"
       [totalVotes]="128"
     />
-    <!-- 2. Toggle test: use the buttons above the row -->
     <app-ab-card
       style="flex: 1; min-width: 0"
       username="@maya"
@@ -125,7 +107,6 @@
       [percentA]="testVote() === 'B' ? 61 : 62"
       [totalVotes]="128"
     />
-    <!-- 3. I voted B; option B is a text card -->
     <app-ab-card
       style="flex: 1; min-width: 0"
       username="@leo"
@@ -139,9 +120,14 @@
     />
   </div>
 
-  <!-- Posts Table: 3 fake rows (2 photos / photo + text / 2 texts, long question, 50-50 tie). -->
   <h2 class="text-heading m-0">Posts Table</h2>
   <app-posts-table class="w-100" [posts]="testPosts" />
+
+  <h2 class="text-heading m-0">Option Input</h2>
+  <div class="w-100 d-grid gap-4" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+    <app-option-input letter="A" />
+    <app-option-input letter="B" />
+  </div>
 </main>
 
 <router-outlet />

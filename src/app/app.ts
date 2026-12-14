@@ -5,20 +5,18 @@ import { VoteOption } from './shared/ui/vote-option/vote-option';
 import { AbCard } from './shared/ui/ab-card/ab-card';
 import { PostRow, PostsTable } from './shared/ui/posts-table/posts-table';
 import { Header } from './core/header/header';
+import { OptionInput } from './shared/ui/option-input/option-input';
 
-/** Root component: the app shell that every page renders inside. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SplitBar, VoteOption, AbCard, PostsTable, Header],
+  imports: [RouterOutlet, SplitBar, VoteOption, AbCard, PostsTable, Header, OptionInput],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  // Test page only: lets the toggle switch card 2 between not voted, A and B.
   testVote = signal<'A' | 'B' | null>('A');
 
-  // Test page only: fake "my posts" for the Posts Table. Later this comes from GET /posts/mine.
   testPosts: PostRow[] = [
     {
       id: 1,

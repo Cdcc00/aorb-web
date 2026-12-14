@@ -59,6 +59,7 @@ $input-line-height: math.div($font-line-height-20, $font-size-14);
 $input-padding-y: $space-12;
 $input-padding-x: $space-16;
 $input-placeholder-color: $gray-400;
+$input-focus-box-shadow: 0 0 0 1px $blue-600;
 
 //grid (Figma Grid: 16 margins on mobile, 1280 content at 1440)
 $container-padding-x: $space-16;

@@ -132,8 +132,6 @@
   z-index: 1;
 }
 
-// Animate only on hover-in. Picking / unpicking switches instantly,
-// so the letter never fades through a low-contrast light blue.
 .tile:not(.picked):hover .label {
   background: var(--vote-hover-badge-bg);
   color: var(--vote-hover-badge-text);

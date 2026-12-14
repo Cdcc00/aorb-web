@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { VoteOption } from '../vote-option/vote-option';
 import { SplitBar } from '../split-bar/split-bar';
 
-// every option has these 3 fields (a photo OR text, plus an optional caption).
 export interface AbOption {
   imageUrl: string | null;
   text: string | null;
@@ -18,13 +17,12 @@ export interface AbOption {
 })
 
 export class AbCard {
-  // From the page
   username = input('');
-  createdAt = input(''); // ISO date from the API, e.g. '2026-12-12T18:00:00Z'
+  createdAt = input('');
   question = input('');
   optionA = input.required<AbOption>();
   optionB = input.required<AbOption>();
-  myVote = input<'A' | 'B' | null>(null); // null = not voted yet
+  myVote = input<'A' | 'B' | null>(null);
   percentA = input(0);
   totalVotes = input(0);
 
@@ -32,7 +30,6 @@ export class AbCard {
 
   myPercent = computed(() => (this.myVote() === 'B' ? this.percentB() : this.percentA()));
 
-  // compute time
   timeAgo = computed(() => {
     const minutes = Math.floor((Date.now() - new Date(this.createdAt()).getTime()) / 60000);
     if (minutes < 1) return 'just now';
@@ -41,7 +38,6 @@ export class AbCard {
     return `${Math.floor(minutes / (60 * 24))}d ago`;
   });
 
-  // random profile
   avatarUrl = computed(
   () => `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(this.username())}`
 );

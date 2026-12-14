@@ -55,7 +55,6 @@
           <div class="question-text">{{ post.question }}</div>
         </td>
         <td class="results text-caption d-none d-md-table-cell">
-          <!-- Same trick as in Split Bar: a new sort = a new item, so every bar is rebuilt and grows again -->
           @for (sort of [sortKey() + sortDesc()]; track sort) {
             <app-split-bar
               [side]="post.percentA >= 50 ? 'A' : 'B'"

@@ -25,7 +25,6 @@ export interface PostRow {
 export class PostsTable {
   posts = input<PostRow[]>([]);
 
-  // --- sorting ---
 
   sortKey = signal<'posted' | 'votes'>('posted');
   sortDesc = signal(true);
@@ -48,15 +47,12 @@ export class PostsTable {
   });
 
 
-  // --- votes ---
-  // 128 -> "128", 12345 -> "12K", 1234567 -> "1.2M" (keeps the Votes column short)
   private compactNumber = new Intl.NumberFormat('en', { notation: 'compact' });
 
   formatVotes(votes: number) {
     return this.compactNumber.format(votes);
   }
 
-  // --- time ---
 
   timeAgo(createdAt: string) {
     const minutes = Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000);
