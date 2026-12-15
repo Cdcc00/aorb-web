@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { SegmentedControl, SegmentOption } from '../segmented-control/segmented-control';
 
 @Component({
@@ -22,6 +22,10 @@ export class OptionInput {
 
   text = signal(''); 
   caption = signal(''); 
+
+  isFilled = computed(() =>
+    this.type() === 'photo' ? this.imageFile() !== null : this.text().trim() !== '',
+  );
 
   onFileSelected(event: Event) {
     const file = (event.target as HTMLInputElement).files?.[0];

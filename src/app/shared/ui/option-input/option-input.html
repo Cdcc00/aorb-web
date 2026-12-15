@@ -31,6 +31,7 @@
       #textBox
       class="form-control"
       maxlength="60"
+      [value]="text()"
       [placeholder]="'Your option ' + letter() + ' is…'"
       (input)="text.set(textBox.value)"
     ></textarea>
@@ -43,5 +44,6 @@
   class="form-control"
   maxlength="40"
   placeholder="Description..."
+  [value]="caption()"
   (input)="caption.set(captionBox.value)"
 />

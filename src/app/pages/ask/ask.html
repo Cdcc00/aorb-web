@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="ask col-12 col-md-10 col-lg-6">
+      <header class="text-heading">Ask a question!</header>
+      <form class="ask-form" (submit)="onSubmit($event)">
+        <div>
+          <label for="question" class="form-label text-label">Your question</label>
+          <input
+            #questionBox
+            id="question"
+            class="form-control"
+            [value]="question()"
+            (input)="question.set(questionBox.value)"
+            maxlength="200"
+            placeholder="e.g. Which jacket should I buy?"
+          />
+        </div>
+
+        <div class="row g-3 g-lg-4">
+          <div class="col-6"><app-option-input #optionA letter="A" /></div>
+          <div class="col-6"><app-option-input #optionB letter="B" /></div>
+        </div>
+
+        <p class="text-caption">Each option is a photo (JPG or PNG) or text, plus an optional caption.</p>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="!canPost()">
+          {{ submitting() ? 'Posting…' : 'Post' }}
+        </button>
+
+        @if (errorMessage()) {
+          <p class="text-caption text-danger" role="alert">{{ errorMessage() }}</p>
+        }
+      </form>
+    </div>
+  </div>
+</div>

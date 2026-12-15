@@ -12,10 +12,11 @@ import { AbCard } from '../../shared/ui/ab-card/ab-card';
 import { FeedPost, PostsApi } from '../../core/posts-api';
 import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
 import '@lottiefiles/dotlottie-wc';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-feed',
-  imports: [AbCard, SkeletonCard],
+  imports: [AbCard, SkeletonCard, RouterLink],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './feed.html',
   styleUrl: './feed.scss',

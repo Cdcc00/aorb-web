@@ -1,0 +1,27 @@
+:host {
+  background: var(--color-bg-default);
+  display: flex;
+  padding: var(--space-48) var(--space-80);
+  flex-direction: column;
+  align-items: center;
+}
+
+.feeds {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  gap: var(--space-32);
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.ask-form {
+  display: flex;
+  padding: var(--space-0);
+  flex-direction: column;
+  gap: var(--space-24);
+}

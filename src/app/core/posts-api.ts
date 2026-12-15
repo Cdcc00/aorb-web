@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { AbOption } from '../shared/ui/ab-card/ab-card';
+import { Auth } from './auth';
 
 export const API_URL = 'https://aorb-api.onrender.com';
 
@@ -23,6 +24,18 @@ interface ApiOption {
   imageUrl: string | null;
   text: string | null;
   caption: string | null;
+}
+
+export interface NewOption {
+  label: 'A' | 'B';
+  imageUrl: string | null;
+  text: string | null;
+  caption: string | null;
+}
+
+export interface NewPost {
+  title: string;
+  options: NewOption[];
 }
 
 interface ApiPost {
@@ -80,9 +93,14 @@ function toFeedPost(post: ApiPost): FeedPost {
 @Injectable({ providedIn: 'root' })
 export class PostsApi {
   private http = inject(HttpClient);
+  private auth = inject(Auth);
 
   private headers() {
-    return new HttpHeaders({ 'X-Voter-Id': getVoterId() });
+    const token = this.auth.token();
+    return new HttpHeaders({
+      'X-Voter-Id': getVoterId(),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    });
   }
 
   getPosts(): Observable<FeedPost[]> {
@@ -94,6 +112,20 @@ export class PostsApi {
   vote(postId: number, choice: 'A' | 'B'): Observable<FeedPost> {
     return this.http
       .post<ApiPost>(`${API_URL}/posts/${postId}/vote`, { choice }, { headers: this.headers() })
+      .pipe(map(toFeedPost));
+  }
+
+  uploadImage(file: File): Observable<string> {
+    const body = new FormData();
+    body.append('image', file);
+    return this.http
+      .post<{ url: string }>(`${API_URL}/uploads`, body, { headers: this.headers() })
+      .pipe(map((response) => response.url));
+  }
+
+  createPost(post: NewPost): Observable<FeedPost> {
+    return this.http
+      .post<ApiPost>(`${API_URL}/posts`, post, { headers: this.headers() })
       .pipe(map(toFeedPost));
   }
 }
