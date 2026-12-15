@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { AbCard } from '../../shared/ui/ab-card/ab-card';
 import { FeedPost, PostsApi } from '../../core/posts-api';
 
@@ -15,6 +15,9 @@ export class Feed {
   posts = signal<FeedPost[]>([]);
   loading = signal(true);
   error = signal(false);
+  visibleCount = signal(5);
+  visiblePosts = computed(() => this.posts().slice(0, this.visibleCount()));
+  sentinel = viewChild<ElementRef<HTMLElement>>('sentinel');
 
   private latestVote = new Map<number, number>();
 
@@ -29,6 +32,24 @@ export class Feed {
         this.loading.set(false);
       },
     });
+
+    effect((onCleanup) => {
+      const el = this.sentinel()?.nativeElement;
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) this.showMore();
+        },
+        { rootMargin: '400px' },
+      );
+      observer.observe(el);
+      onCleanup(() => observer.disconnect());
+    });
+  }
+
+  showMore() {
+    this.visibleCount.update((count) => count + 5);
   }
 
   onVote(postId: number, choice: 'A' | 'B' | null) {

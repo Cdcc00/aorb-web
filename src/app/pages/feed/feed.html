@@ -3,7 +3,7 @@
     <div class="feeds col-12 col-md-10 col-lg-6">
       <header class="text-heading">Help! They can't decide 🙂.</header>
 
-      @for (post of posts(); track post.id) {
+      @for (post of visiblePosts(); track post.id) {
         <app-ab-card
           [username]="post.username"
           [createdAt]="post.createdAt"
@@ -15,6 +15,9 @@
           [percentA]="post.percentA"
           [totalVotes]="post.totalVotes"
         />
+      }
+      @if (visibleCount() < posts().length) {
+        <div #sentinel></div>
       }
     </div>
   </div>
