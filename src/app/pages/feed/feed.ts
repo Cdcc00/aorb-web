@@ -1,14 +1,14 @@
 import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { AbCard } from '../../shared/ui/ab-card/ab-card';
 import { FeedPost, PostsApi } from '../../core/posts-api';
+import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
 
 @Component({
   selector: 'app-feed',
-  imports: [AbCard],
+  imports: [AbCard,SkeletonCard],
   templateUrl: './feed.html',
   styleUrl: './feed.scss',
 })
-
 export class Feed {
   private postsApi = inject(PostsApi);
 

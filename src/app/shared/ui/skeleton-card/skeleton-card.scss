@@ -1,0 +1,51 @@
+:host {
+  display: flex;
+  height: 22.375rem;
+  padding: var(--space-16) var(--space-16) var(--space-24) var(--space-16);
+  flex-direction: column;
+  border-radius: var(--radius-16);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  align-self: stretch;
+}
+
+.byline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.title {
+  height: 2rem;
+}
+
+.options {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.option {
+  flex: 1;
+  height: 12.5rem;
+  border-radius: var(--radius-12);
+}

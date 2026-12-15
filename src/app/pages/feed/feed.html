@@ -3,21 +3,28 @@
     <div class="feeds col-12 col-md-10 col-lg-6">
       <header class="text-heading">Help! They can't decide 🙂.</header>
 
-      @for (post of visiblePosts(); track post.id) {
-        <app-ab-card
-          [username]="post.username"
-          [createdAt]="post.createdAt"
-          [question]="post.question"
-          [optionA]="post.optionA"
-          [optionB]="post.optionB"
-          [myVote]="post.myVote"
-          (myVoteChange)="onVote(post.id, $event)"
-          [percentA]="post.percentA"
-          [totalVotes]="post.totalVotes"
-        />
-      }
-      @if (visibleCount() < posts().length) {
-        <div #sentinel></div>
+      @if (loading()) {
+        <p class="visually-hidden" role="status">Loading questions…</p>
+        @for (i of [1, 2, 3]; track i) {
+          <app-skeleton-card />
+        }
+      } @else {
+        @for (post of visiblePosts(); track post.id) {
+          <app-ab-card
+            [username]="post.username"
+            [createdAt]="post.createdAt"
+            [question]="post.question"
+            [optionA]="post.optionA"
+            [optionB]="post.optionB"
+            [myVote]="post.myVote"
+            (myVoteChange)="onVote(post.id, $event)"
+            [percentA]="post.percentA"
+            [totalVotes]="post.totalVotes"
+          />
+        }
+        @if (visibleCount() < posts().length) {
+          <div #sentinel></div>
+        }
       }
     </div>
   </div>

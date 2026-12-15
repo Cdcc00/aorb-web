@@ -154,6 +154,29 @@
     />
   </div>
 
+  <h2 class="text-heading m-0">Skeleton Card</h2>
+  <div class="w-100 d-flex gap-3 align-items-start">
+    <app-ab-card
+      style="flex: 1; min-width: 0"
+      username="@maya"
+      createdAt="2026-12-12T18:00:00Z"
+      question="Which jacket should I buy for fall?"
+      [optionA]="{
+        imageUrl: 'https://picsum.photos/seed/trench/400/500',
+        text: null,
+        caption: 'Tan trench',
+      }"
+      [optionB]="{
+        imageUrl: 'https://picsum.photos/seed/bomber/400/500',
+        text: null,
+        caption: 'Black bomber',
+      }"
+      [percentA]="62"
+      [totalVotes]="128"
+    />
+    <app-skeleton-card style="flex: 1; min-width: 0" />
+  </div>
+
   <h2 class="text-heading m-0">Posts Table</h2>
   <app-posts-table class="w-100" [posts]="testPosts" />
 
