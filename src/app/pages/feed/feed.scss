@@ -13,3 +13,19 @@
   align-content: center;
   gap: var(--space-32);
 }
+
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+dotlottie-wc {
+  aspect-ratio: 1;
+}
+
+.error-state .btn {
+  width: 60%;
+}

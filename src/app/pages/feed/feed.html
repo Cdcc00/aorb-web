@@ -1,13 +1,26 @@
 <div class="container">
   <div class="row justify-content-center">
     <div class="feeds col-12 col-md-10 col-lg-6">
-      <header class="text-heading">Help! They can't decide 🙂.</header>
+      <header class="text-heading">
+        @if (error()) {
+          Oops, we lost the questions 👀.
+        } @else if (!loading() && posts().length === 0) {
+          No one's here yet 🦗
+        } @else {
+          Help! They can't decide 🙂.
+        }
+      </header>
 
       @if (loading()) {
         <p class="visually-hidden" role="status">Loading questions…</p>
         @for (i of [1, 2, 3]; track i) {
           <app-skeleton-card />
         }
+      } @else if (error()) {
+        <div class="error-state">
+          <dotlottie-wc class="col-12 col-lg-8" src="/lottie/error.lottie" autoplay loop></dotlottie-wc>
+          <button type="button" class="btn btn-primary" (click)="loadPosts()">Try again</button>
+        </div>
       } @else {
         @for (post of visiblePosts(); track post.id) {
           <app-ab-card
@@ -21,6 +34,11 @@
             [percentA]="post.percentA"
             [totalVotes]="post.totalVotes"
           />
+        } @empty {
+          <div class="error-state">
+            <dotlottie-wc class="col-12 col-lg-8" src="/lottie/error.lottie" autoplay loop></dotlottie-wc>
+            <a class="btn btn-primary" href="#">Ask First</a>
+          </div>
         }
         @if (visibleCount() < posts().length) {
           <div #sentinel></div>

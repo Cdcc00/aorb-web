@@ -17,6 +17,7 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@lottiefiles/dotlottie-wc": "^0.12.2",
     "@supabase/supabase-js": "^2.120.0",
     "bootstrap": "5.3.7",
     "bootstrap-icons": "^1.13.2",

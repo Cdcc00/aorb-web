@@ -8,6 +8,10 @@
   background: var(--card-bg);
 }
 
+.placeholder-glow {
+  color: var(--color-border-strong);
+}
+
 .card-container {
   display: flex;
   flex-direction: column;

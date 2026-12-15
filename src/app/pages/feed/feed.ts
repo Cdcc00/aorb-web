@@ -1,11 +1,22 @@
-import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  CUSTOM_ELEMENTS_SCHEMA,
+  effect,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { AbCard } from '../../shared/ui/ab-card/ab-card';
 import { FeedPost, PostsApi } from '../../core/posts-api';
 import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
+import '@lottiefiles/dotlottie-wc';
 
 @Component({
   selector: 'app-feed',
-  imports: [AbCard,SkeletonCard],
+  imports: [AbCard, SkeletonCard],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './feed.html',
   styleUrl: './feed.scss',
 })
@@ -22,16 +33,7 @@ export class Feed {
   private latestVote = new Map<number, number>();
 
   constructor() {
-    this.postsApi.getPosts().subscribe({
-      next: (posts) => {
-        this.posts.set(posts);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set(true);
-        this.loading.set(false);
-      },
-    });
+    this.loadPosts();
 
     effect((onCleanup) => {
       const el = this.sentinel()?.nativeElement;
@@ -45,6 +47,22 @@ export class Feed {
       );
       observer.observe(el);
       onCleanup(() => observer.disconnect());
+    });
+  }
+
+  loadPosts() {
+    this.loading.set(true);
+    this.error.set(false);
+
+    this.postsApi.getPosts().subscribe({
+      next: (posts) => {
+        this.posts.set(posts);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.error.set(true);
+        this.loading.set(false);
+      },
     });
   }
 
