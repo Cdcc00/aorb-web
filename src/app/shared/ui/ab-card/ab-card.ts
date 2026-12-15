@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { VoteOption } from '../vote-option/vote-option';
 import { SplitBar } from '../split-bar/split-bar';
 
@@ -22,7 +22,7 @@ export class AbCard {
   question = input('');
   optionA = input.required<AbOption>();
   optionB = input.required<AbOption>();
-  myVote = input<'A' | 'B' | null>(null);
+  myVote = model<'A' | 'B' | null>(null);
   percentA = input(0);
   totalVotes = input(0);
 

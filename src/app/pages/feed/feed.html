@@ -11,6 +11,7 @@
           [optionA]="post.optionA"
           [optionB]="post.optionB"
           [myVote]="post.myVote"
+          (myVoteChange)="onVote(post.id, $event)"
           [percentA]="post.percentA"
           [totalVotes]="post.totalVotes"
         />
