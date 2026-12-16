@@ -10,9 +10,13 @@
       <a class="nav-link text-label d-none d-md-block" href="#">My Posts</a>
 
       <a class="btn btn-primary" routerLink="/ask">Ask</a>
-      <a class="btn icon-btn" href="/" aria-label="My Posts">
-        <img class="avatar" [src]="avatarUrl()" />
-      </a>
+      <button type="button" class="btn icon-btn" aria-label="Log out" (click)="logOut()">
+        @if (username()) {
+          <img class="avatar" [src]="avatarUrl()" alt="" />
+        } @else {
+          <span class="avatar d-block"></span>
+        }
+      </button>
     } @else {
       <a class="btn btn-primary" routerLink="/ask">Ask</a>
       <a class="btn btn-secondary" routerLink="/login">Log in</a>

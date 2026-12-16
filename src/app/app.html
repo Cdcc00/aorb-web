@@ -1,3 +1,3 @@
-<app-header [username]="auth.username()" />
+<app-header [username]="auth.username()" [isLoggedIn]="auth.isLoggedIn()" />
 <router-outlet />
 <app-login-modal [isOpen]="loginGate.isOpen()" (closed)="loginGate.close()" />

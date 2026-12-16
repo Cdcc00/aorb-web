@@ -1,0 +1,48 @@
+.signup {
+  display: flex;
+  padding: var(--space-32);
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-24);
+}
+
+.buttons .btn {
+  transition: none;
+}
+
+.textlink {
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+}
+
+.textlink:hover {
+  color: var(--color-text-accent);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--color-border-default);
+}

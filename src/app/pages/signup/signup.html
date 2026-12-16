@@ -1,1 +1,60 @@
-<p>signup works!</p>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="signup col-12 col-lg-4">
+      <header>
+        <h1 class="text-heading">Sign up</h1>
+        <p class="text-body">Create an account to ask your own questions.</p>
+      </header>
+
+      <form class="signup-form" (submit)="onSubmit($event)">
+        <div>
+          <label for="username" class="form-label text-label">Username</label>
+          <input
+            id="username"
+            class="form-control"
+            autocomplete="username"
+            maxlength="30"
+            [value]="username()"
+            (input)="username.set($any($event.target).value)"
+          />
+        </div>
+        <div>
+          <label for="email" class="form-label text-label">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            autocomplete="email"
+            [value]="email()"
+            (input)="email.set($any($event.target).value)"
+          />
+        </div>
+        <div>
+          <label for="password" class="form-label text-label">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            autocomplete="new-password"
+            [value]="password()"
+            (input)="password.set($any($event.target).value)"
+          />
+        </div>
+        @if (errorMessage()) {
+          <p class="text-caption text-danger m-0" role="alert">{{ errorMessage() }}</p>
+        }
+        <div class="buttons">
+          <button type="submit" class="btn btn-primary" [disabled]="!canSubmit()">
+            {{ submitting() ? 'Signing up…' : 'Sign up' }}
+          </button>
+          <p class="divider text-caption m-0">or</p>
+          <button type="button" class="btn btn-secondary" (click)="onGoogle()">
+            <i class="bi bi-google"></i>
+            Continue with Google
+          </button>
+          <a class="textlink" routerLink="/login">Already have an account? Log in</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

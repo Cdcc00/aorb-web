@@ -17,6 +17,7 @@ export class Auth {
   session = signal<Session | null>(null);
   username = signal<string | null>(null);
   ready = signal(false);
+  private choosingUsername = false;
 
   token = computed(() => this.session()?.access_token ?? null);
   isLoggedIn = computed(() => this.session() !== null);
@@ -37,13 +38,18 @@ export class Auth {
   }
 
   async signUp(email: string, password: string, username: string) {
-    const { data, error } = await this.supabase.auth.signUp({ email, password });
-    if (error) throw new Error(error.message);
-    if (!data.session) {
-      throw new Error('Check your email to confirm your account, then log in.');
+    this.choosingUsername = true;
+    try {
+      const { data, error } = await this.supabase.auth.signUp({ email, password });
+      if (error) throw new Error(error.message);
+      if (!data.session) {
+        throw new Error('Check your email to confirm your account, then log in.');
+      }
+      this.session.set(data.session);
+      await this.saveUsername(username);
+    } finally {
+      this.choosingUsername = false;
     }
-    this.session.set(data.session);
-    await this.saveUsername(username);
   }
 
   async signIn(email: string, password: string) {
@@ -79,12 +85,36 @@ export class Auth {
       const profile = await firstValueFrom(
         this.http.get<Profile>(`${API_URL}/users/me`, { headers: this.headers() }),
       );
-      this.username.set(profile.username);
+      const name =
+        profile.username ?? (this.choosingUsername ? null : await this.createUsername());
+      this.username.update((current) => current ?? name);
     } catch {
       this.username.set(null);
     } finally {
       this.ready.set(true);
     }
+  }
+
+  private async createUsername(): Promise<string | null> {
+    const email = this.session()?.user.email ?? '';
+    const base = (email.split('@')[0].replace(/[^A-Za-z0-9_.]/g, '') || 'user').slice(0, 24);
+    const candidates = [base.padEnd(3, '0'), ...[1, 2, 3].map(() => `${base}${randomDigits()}`)];
+
+    for (const candidate of candidates) {
+      try {
+        const profile = await firstValueFrom(
+          this.http.put<Profile>(
+            `${API_URL}/users/me`,
+            { username: candidate },
+            { headers: this.headers() },
+          ),
+        );
+        return profile.username;
+      } catch (error) {
+        if (!(error instanceof HttpErrorResponse && error.status === 409)) return null;
+      }
+    }
+    return null;
   }
 
   private headers() {
@@ -97,4 +127,8 @@ function messageFrom(error: unknown): string {
     return error.error;
   }
   return 'Something went wrong. Please try again.';
+}
+
+function randomDigits(): string {
+  return String(Math.floor(1000 + Math.random() * 9000));
 }
