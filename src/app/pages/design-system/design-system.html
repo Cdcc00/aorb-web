@@ -177,6 +177,10 @@
     <app-skeleton-card style="flex: 1; min-width: 0" />
   </div>
 
+  <h2 class="text-heading m-0">Login Modal</h2>
+  <button type="button" class="btn btn-secondary" (click)="loginModal.open()">Open login modal</button>
+  <app-login-modal #loginModal />
+
   <h2 class="text-heading m-0">Posts Table</h2>
   <app-posts-table class="w-100" [posts]="testPosts" />
 

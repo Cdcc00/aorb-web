@@ -6,10 +6,11 @@ import { OptionInput } from '../../shared/ui/option-input/option-input';
 import { PostRow, PostsTable } from '../../shared/ui/posts-table/posts-table';
 import { VoteOption } from '../../shared/ui/vote-option/vote-option';
 import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
+import { LoginModal } from '../../shared/ui/login-modal/login-modal';
 
 @Component({
   selector: 'app-design-system',
-  imports: [SplitBar, AbCard, Header, OptionInput, PostsTable, VoteOption, SkeletonCard],
+  imports: [SplitBar, AbCard, Header, OptionInput, PostsTable, VoteOption, SkeletonCard, LoginModal],
   templateUrl: './design-system.html',
   styleUrl: './design-system.scss',
 })

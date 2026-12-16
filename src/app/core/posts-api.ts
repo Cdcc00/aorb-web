@@ -3,8 +3,8 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { AbOption } from '../shared/ui/ab-card/ab-card';
 import { Auth } from './auth';
+import { API_URL } from './config';
 
-export const API_URL = 'https://aorb-api.onrender.com';
 
 export interface FeedPost {
   id: number;
@@ -112,6 +112,12 @@ export class PostsApi {
   vote(postId: number, choice: 'A' | 'B'): Observable<FeedPost> {
     return this.http
       .post<ApiPost>(`${API_URL}/posts/${postId}/vote`, { choice }, { headers: this.headers() })
+      .pipe(map(toFeedPost));
+  }
+
+  unvote(postId: number): Observable<FeedPost> {
+    return this.http
+      .delete<ApiPost>(`${API_URL}/posts/${postId}/vote`, { headers: this.headers() })
       .pipe(map(toFeedPost));
   }
 

@@ -1,0 +1,14 @@
+<dialog #dialog (close)="closed.emit()">
+  <header>
+    <h2 class="text-title m-0">Your turn to ask 🙋</h2>
+    <button type="button" class="btn icon-btn" (click)="close()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </header>
+  <p class="text-body">Log in and let the crowd pick for you.</p>
+
+  <div class="buttons">
+    <a class="btn btn-primary" routerLink="/login" (click)="close()">Log in</a>
+    <a class="textlink" routerLink="/signup" (click)="close()">Don't have an account? Sign up</a>
+  </div>
+</dialog>

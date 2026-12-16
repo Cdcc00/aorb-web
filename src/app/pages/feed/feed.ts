@@ -73,7 +73,7 @@ export class Feed {
 
   onVote(postId: number, choice: 'A' | 'B' | null) {
     const before = this.posts().find((post) => post.id === postId);
-    if (!choice || !before || before.myVote === choice) return;
+    if (!before || before.myVote === choice) return;
 
     const voteNumber = (this.latestVote.get(postId) ?? 0) + 1;
     this.latestVote.set(postId, voteNumber);
@@ -81,7 +81,9 @@ export class Feed {
 
     this.replacePost(withVote(before, choice));
 
-    this.postsApi.vote(postId, choice).subscribe({
+    const request = choice ? this.postsApi.vote(postId, choice) : this.postsApi.unvote(postId);
+
+    request.subscribe({
       next: (updated) => {
         if (isLatest()) this.replacePost(updated);
       },
@@ -96,11 +98,12 @@ export class Feed {
   }
 }
 
-function withVote(post: FeedPost, choice: 'A' | 'B'): FeedPost {
+function withVote(post: FeedPost, choice: 'A' | 'B' | null): FeedPost {
   let votesA = Math.round((post.percentA / 100) * post.totalVotes);
   let total = post.totalVotes;
 
-  if (post.myVote === null) total += 1;
+  if (post.myVote !== null) total -= 1;
+  if (choice !== null) total += 1;
   if (post.myVote === 'A') votesA -= 1;
   if (choice === 'A') votesA += 1;
 
@@ -108,6 +111,6 @@ function withVote(post: FeedPost, choice: 'A' | 'B'): FeedPost {
     ...post,
     myVote: choice,
     totalVotes: total,
-    percentA: Math.round((votesA / total) * 100),
+    percentA: total > 0 ? Math.round((votesA / total) * 100) : 0,
   };
 }

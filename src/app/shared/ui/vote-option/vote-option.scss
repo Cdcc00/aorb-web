@@ -11,6 +11,7 @@
   background: var(--color-bg-muted);
   overflow: hidden;
   position: relative;
+  cursor: pointer;
 }
 
 .label {
@@ -97,10 +98,7 @@
   overflow: hidden;
 }
 
-.tile:not(.picked) {
-  cursor: pointer;
-}
-
+z
 .tile.picked {
   outline: 3px solid var(--vote-selected-border);
   outline-offset: -3px;

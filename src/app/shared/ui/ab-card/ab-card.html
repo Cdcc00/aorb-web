@@ -16,9 +16,9 @@
     [caption]="optionA().caption"
     [percent]="myVote() ? percentA() : null"
     [picked]="myVote() === 'A'"
-    (click)="myVote.set('A')"
+    (click)="myVote.set(myVote() === 'A' ? null : 'A')"
   />
-  
+
   <app-vote-option
     label="B"
     [imageUrl]="optionB().imageUrl"
@@ -26,7 +26,7 @@
     [caption]="optionB().caption"
     [percent]="myVote() ? percentB() : null"
     [picked]="myVote() === 'B'"
-    (click)="myVote.set('B')"
+    (click)="myVote.set(myVote() === 'B' ? null : 'B')"
   />
 </div>
 
