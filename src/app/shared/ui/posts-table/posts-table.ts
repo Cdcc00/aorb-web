@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { AbOption } from '../ab-card/ab-card';
 import { SplitBar } from '../split-bar/split-bar';
 import { OptionThumb } from '../option-thumb/option-thumb';
@@ -24,6 +24,7 @@ export interface PostRow {
 
 export class PostsTable {
   posts = input<PostRow[]>([]);
+  remove = output<number>();
 
 
   sortKey = signal<'posted' | 'votes'>('posted');

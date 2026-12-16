@@ -109,6 +109,16 @@ export class PostsApi {
       .pipe(map((posts) => posts.map(toFeedPost)));
   }
 
+  getMyPosts(): Observable<FeedPost[]> {
+    return this.http
+      .get<ApiPost[]>(`${API_URL}/posts/mine`, { headers: this.headers() })
+      .pipe(map((posts) => posts.map(toFeedPost)));
+  }
+
+  deletePost(postId: number): Observable<void> {
+    return this.http.delete<void>(`${API_URL}/posts/${postId}`, { headers: this.headers() });
+  }
+
   vote(postId: number, choice: 'A' | 'B'): Observable<FeedPost> {
     return this.http
       .post<ApiPost>(`${API_URL}/posts/${postId}/vote`, { choice }, { headers: this.headers() })

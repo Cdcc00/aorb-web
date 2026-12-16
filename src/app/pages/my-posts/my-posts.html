@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="my-posts col-12 col-lg-11">
+      <header>
+        <h1 class="text-heading">My posts</h1>
+      </header>
+      @if (loading()) {
+        <p class="loading text-body" role="status">Loading your posts…</p>
+      } @else if (error()) {
+        <div class="empty-state">
+          <dotlottie-wc
+            src="/lottie/error.lottie"
+            autoplay
+            loop
+          ></dotlottie-wc>
+          <p>Oops, we couldn't load your posts.</p>
+          <button type="button" class="btn btn-primary" (click)="loadPosts()">Try again</button>
+        </div>
+      } @else if (posts().length === 0) {
+        <div class="empty-state">
+          <dotlottie-wc
+            src="/lottie/error.lottie"
+            autoplay
+            loop
+          ></dotlottie-wc>
+          <p>You don't have any posts yet.</p>
+          <a class="btn btn-primary" routerLink="/ask">Ask Something</a>
+        </div>
+      } @else {
+        <app-posts-table [posts]="posts()" (remove)="onDelete($event)" />
+      }
+    </div>
+  </div>
+</div>

@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { AbCard } from '../../shared/ui/ab-card/ab-card';
 import { FeedPost, PostsApi } from '../../core/posts-api';
+import { previewState } from '../../core/preview-state';
 import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
 import '@lottiefiles/dotlottie-wc';
 import { RouterLink } from '@angular/router';
@@ -52,6 +53,14 @@ export class Feed {
   }
 
   loadPosts() {
+    const preview = previewState();
+    if (preview) {
+      this.posts.set([]);
+      this.loading.set(preview === 'loading');
+      this.error.set(preview === 'error');
+      return;
+    }
+
     this.loading.set(true);
     this.error.set(false);
 

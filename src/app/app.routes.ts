@@ -5,6 +5,7 @@ import { Ask } from './pages/ask/ask';
 import { Login } from './pages/login/login';
 import { Signup } from './pages/signup/signup';
 import { requireLogin } from './core/login-gate';
+import { MyPosts } from './pages/my-posts/my-posts';
 
 export const routes: Routes = [
   { path: '', component: Feed },
@@ -12,4 +13,5 @@ export const routes: Routes = [
   { path: 'ask', component: Ask, canActivate: [requireLogin] },
   { path: 'login', component: Login },
   { path: 'signup', component: Signup },
+  { path: 'myposts', component: MyPosts, canActivate: [requireLogin] },
 ];

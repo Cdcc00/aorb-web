@@ -6,8 +6,19 @@
 <div>
   <nav class="nav">
     @if (isLoggedIn()) {
-      <a class="nav-link text-label d-none d-md-block" routerLink="/">Feed</a>
-      <a class="nav-link text-label d-none d-md-block" href="#">My Posts</a>
+      <a
+        class="nav-link text-label d-none d-md-block"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Feed</a
+      >
+      <a
+        class="nav-link text-label d-none d-md-block"
+        routerLink="/myposts"
+        routerLinkActive="active"
+        >My Posts</a
+      >
 
       <a class="btn btn-primary" routerLink="/ask">Ask</a>
       <button type="button" class="btn icon-btn" aria-label="Log out" (click)="logOut()">

@@ -71,7 +71,12 @@
           <span class="text-caption">{{ timeAgo(post.createdAt) }}</span>
         </td>
         <td class="actions">
-          <button type="button" class="btn btn-secondary icon-btn" aria-label="Delete post">
+          <button
+            type="button"
+            class="btn btn-secondary icon-btn"
+            aria-label="Delete post"
+            (click)="remove.emit(post.id)"
+          >
             <i class="bi bi-trash"></i>
           </button>
         </td>

@@ -23,9 +23,12 @@
 }
 
 dotlottie-wc {
+  display: block;
+  width: min(100%, 10.5rem);
   aspect-ratio: 1;
+  overflow: hidden;
 }
 
 .error-state .btn {
-  width: 60%;
+  width: min(100%, 20.25rem);
 }

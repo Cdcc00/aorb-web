@@ -18,7 +18,7 @@
         }
       } @else if (error()) {
         <div class="error-state">
-          <dotlottie-wc class="col-12 col-lg-8" src="/lottie/error.lottie" autoplay loop></dotlottie-wc>
+          <dotlottie-wc src="/lottie/error.lottie" autoplay loop></dotlottie-wc>
           <button type="button" class="btn btn-primary" (click)="loadPosts()">Try again</button>
         </div>
       } @else {
@@ -36,7 +36,7 @@
           />
         } @empty {
           <div class="error-state">
-            <dotlottie-wc class="col-12 col-lg-8" src="/lottie/error.lottie" autoplay loop></dotlottie-wc>
+            <dotlottie-wc src="/lottie/error.lottie" autoplay loop></dotlottie-wc>
             <a class="btn btn-primary" routerLink="/ask">Ask First</a>
           </div>
         }
