@@ -4,6 +4,10 @@
   width: 100%;
   justify-content: space-between;
   padding: var(--space-12) var(--space-16);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg-default);
 }
 
 @media (min-width: 768px) {
