@@ -21,13 +21,22 @@
       >
 
       <a class="btn btn-primary" routerLink="/ask">Ask</a>
-      <button type="button" class="btn icon-btn" aria-label="Log out" (click)="logOut()">
-        @if (username()) {
-          <img class="avatar" [src]="avatarUrl()" alt="" />
-        } @else {
-          <span class="avatar d-block"></span>
-        }
-      </button>
+      <div class="profile">
+        <button type="button" class="btn icon-btn" aria-label="Account menu">
+          @if (username()) {
+            <img class="avatar" [src]="avatarUrl()" alt="" />
+          } @else {
+            <span class="avatar d-block"></span>
+          }
+        </button>
+
+        <div class="profile-menu">
+          <p class="menu-name text-caption m-0">{{ '@' + username() }}</p>
+          <button type="button" class="menu-item text-label" (click)="logOut()">Log out</button>
+        </div>
+      </div>
+
+
     } @else {
       <a class="btn btn-primary" routerLink="/ask">Ask</a>
       <a class="btn btn-secondary" routerLink="/login">Log in</a>

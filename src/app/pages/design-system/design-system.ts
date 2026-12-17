@@ -7,15 +7,49 @@ import { PostRow, PostsTable } from '../../shared/ui/posts-table/posts-table';
 import { VoteOption } from '../../shared/ui/vote-option/vote-option';
 import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
 import { LoginModal } from '../../shared/ui/login-modal/login-modal';
+import { OptionThumb } from '../../shared/ui/option-thumb/option-thumb';
+import {
+  SegmentedControl,
+  SegmentOption,
+} from '../../shared/ui/segmented-control/segmented-control';
 
 @Component({
   selector: 'app-design-system',
-  imports: [SplitBar, AbCard, Header, OptionInput, PostsTable, VoteOption, SkeletonCard, LoginModal],
+  imports: [
+    SplitBar,
+    AbCard,
+    Header,
+    OptionInput,
+    PostsTable,
+    VoteOption,
+    SkeletonCard,
+    LoginModal,
+    OptionThumb,
+    SegmentedControl,
+  ],
   templateUrl: './design-system.html',
   styleUrl: './design-system.scss',
 })
 export class DesignSystem {
   testVote = signal<'A' | 'B' | null>('A');
+  testType = signal<'photo' | 'text'>('photo');
+
+  typeOptions: SegmentOption<'photo' | 'text'>[] = [
+    { value: 'photo', label: 'Photo' },
+    { value: 'text', label: 'Text' },
+  ];
+
+  jacketA = {
+    imageUrl: 'https://picsum.photos/seed/trench/400/500',
+    text: null,
+    caption: 'Tan trench',
+  };
+  jacketB = {
+    imageUrl: 'https://picsum.photos/seed/bomber/400/500',
+    text: null,
+    caption: 'Black bomber',
+  };
+  textOption = { imageUrl: null, text: 'Keep the logo I have now', caption: 'Current' };
 
   testPosts: PostRow[] = [
     {

@@ -6,9 +6,11 @@ import {
   ElementRef,
   inject,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { AbCard } from '../../shared/ui/ab-card/ab-card';
+import { Auth } from '../../core/auth';
 import { FeedPost, PostsApi } from '../../core/posts-api';
 import { previewState } from '../../core/preview-state';
 import { SkeletonCard } from '../../shared/ui/skeleton-card/skeleton-card';
@@ -24,6 +26,8 @@ import { RouterLink } from '@angular/router';
 })
 export class Feed {
   private postsApi = inject(PostsApi);
+  private auth = inject(Auth);
+  private loadNumber = 0;
 
   posts = signal<FeedPost[]>([]);
   loading = signal(true);
@@ -35,7 +39,10 @@ export class Feed {
   private latestVote = new Map<number, number>();
 
   constructor() {
-    this.loadPosts();
+    effect(() => {
+      this.auth.session()?.user.id;
+      untracked(() => this.loadPosts());
+    });
 
     effect((onCleanup) => {
       const el = this.sentinel()?.nativeElement;
@@ -61,15 +68,20 @@ export class Feed {
       return;
     }
 
+    const loadNumber = ++this.loadNumber;
+    const isLatest = () => loadNumber === this.loadNumber;
+
     this.loading.set(true);
     this.error.set(false);
 
     this.postsApi.getPosts().subscribe({
       next: (posts) => {
+        if (!isLatest()) return;
         this.posts.set(posts);
         this.loading.set(false);
       },
       error: () => {
+        if (!isLatest()) return;
         this.error.set(true);
         this.loading.set(false);
       },

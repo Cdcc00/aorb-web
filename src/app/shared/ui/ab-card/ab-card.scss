@@ -52,6 +52,7 @@
   flex-direction: column;
   gap: var(--space-4);
   align-self: stretch;
+  overflow: hidden;
 }
 
 .bar-group {
@@ -73,4 +74,25 @@
 .votes {
   margin: 0;
   color: var(--color-text-secondary);
+}
+
+.results-enter {
+  animation: results-grow 600ms ease;
+}
+
+.results-leave {
+  animation: results-grow 300ms ease reverse;
+}
+
+@keyframes results-grow {
+  from {
+    max-height: 0;
+    margin-top: calc(-1 * var(--space-12));
+    opacity: 0;
+  }
+  to {
+    max-height: 6rem;
+    margin-top: 0;
+    opacity: 1;
+  }
 }

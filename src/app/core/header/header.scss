@@ -68,3 +68,69 @@
   border-radius: var(--radius-full);
   --bs-btn-hover-border-color: var(--color-border-strong);
 }
+
+.profile {
+  position: relative;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 10rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-6);
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-bg-default);
+  gap: var(--space-4);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-1 * var(--space-4)));
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    visibility 150ms;
+}
+
+.profile-menu::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-8)) 0 auto;
+  height: var(--space-8);
+}
+
+.profile:hover .profile-menu,
+.profile:focus-within .profile-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-name {
+  margin: 0;
+  padding: var(--space-12) var(--space-12);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border-default);
+  margin-bottom: var(--space-4);
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  border: none;
+  border-radius: var(--radius-6);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  text-decoration: none;
+}
+
+.menu-item:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-accent);
+}

@@ -31,7 +31,7 @@
 </div>
 
 @if (myVote()) {
-  <div class="results">
+  <div class="results" animate.enter="results-enter" animate.leave="results-leave">
     <div class="bar-group">
       <app-split-bar [side]="myVote()!" [percent]="myPercent()" />
       <div class="percents text-label">

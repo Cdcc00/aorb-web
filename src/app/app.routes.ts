@@ -6,6 +6,7 @@ import { Login } from './pages/login/login';
 import { Signup } from './pages/signup/signup';
 import { requireLogin } from './core/login-gate';
 import { MyPosts } from './pages/my-posts/my-posts';
+import { Empty } from './pages/empty/empty';
 
 export const routes: Routes = [
   { path: '', component: Feed },
@@ -14,4 +15,5 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'signup', component: Signup },
   { path: 'myposts', component: MyPosts, canActivate: [requireLogin] },
+  { path: '**', component: Empty },
 ];
