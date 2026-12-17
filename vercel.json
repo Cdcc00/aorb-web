@@ -1,6 +1,0 @@
-{
-  "framework": "angular",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist/aorb-web/browser",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
